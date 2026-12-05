@@ -11,6 +11,7 @@
     jq
     yq-go
     fastfetch # system info splash (neofetch is archived)
+    (callPackage ../../pkgs/mtop.nix { }) # Apple Silicon monitor (`sudo mtop`); not in nixpkgs
 
     # git tooling
     lazygit

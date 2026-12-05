@@ -1,6 +1,6 @@
-# Ghostty — Solitude (Omarchy's greyscale theme), the same in light and dark
+# Ghostty — Starship (Omarchy 4.5), the same in light and dark
 # macOS appearance. The theme lives in ./themes and is the canonical palette.
-theme = solitude
+theme = starship
 
 # Family "CaskaydiaMono Nerd Font" (the full-width NF cut) at 15. The weight is
 # NOT set here — the theme file sets `font-style` (currently Regular; Cascadia

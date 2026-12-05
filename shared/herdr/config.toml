@@ -1,24 +1,24 @@
 onboarding = false
 
 [theme]
-# Solitude: "terminal" inherits Ghostty's ANSI palette (themes/solitude). The
+# Starship: "terminal" inherits Ghostty's ANSI palette (themes/starship). The
 # theme is the same in light and dark appearance, so both blocks below match.
 name = "terminal"
 auto_switch = false
 dark_name = "terminal"
 light_name = "terminal"
 
-# Solitude's ANSI red is a dim grey, so failures get its one rust red and
-# passes a light grey. Mirrors shared/ghostty/themes/solitude.
+# Starship's accent, red and "green" by hex. Starship has no true green: its
+# green slot is the amber accent. Mirrors shared/ghostty/themes/starship.
 [theme.custom.dark]
-accent = "#a8adb0"
-red = "#de6145"
-green = "#9fa5a9"
+accent = "#ff9f0a"
+red = "#ff5f4a"
+green = "#ff9f0a"
 
 [theme.custom.light]
-accent = "#a8adb0"
-red = "#de6145"
-green = "#9fa5a9"
+accent = "#ff9f0a"
+red = "#ff5f4a"
+green = "#ff9f0a"
 
 [keys]
 # same prefix as tmux (modules/home/tmux.nix)

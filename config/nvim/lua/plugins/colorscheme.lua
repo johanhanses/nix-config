@@ -1,21 +1,57 @@
--- Solitude: ficcdaf/ashen.nvim is the colorscheme Omarchy pairs with its
--- Solitude theme (greys with red and orange accents). Ashen's own ground is
--- #121212; it is overridden with Solitude's #101315 so nvim sits flush with the
--- terminal (canonical palette: shared/ghostty/themes/solitude).
+-- Starship: omacom/aether.nvim (v3), the colorscheme Omarchy 4.5 renders for
+-- every colors.toml theme (default/themed/neovim.lua.tpl). The palette below is
+-- that template filled with Starship's colours verbatim (canonical palette:
+-- shared/ghostty/themes/starship), so nvim sits flush with the terminal.
 -- One theme regardless of macOS appearance, so there is no auto-dark-mode.
 return {
   {
-    "ficcdaf/ashen.nvim",
+    "omacom/aether.nvim",
+    branch = "v3",
+    name = "aether",
     lazy = false,
     priority = 1000,
     opts = {
-      colors = { background = "#101315" },
-      style_presets = { italic_comments = true },
+      colors = {
+        bg = "#1c1c1e",
+        dark_bg = "#161618",
+        darker_bg = "#0e0e10",
+        lighter_bg = "#2c2c2e",
+
+        fg = "#f5f5f7",
+        dark_fg = "#98989d",
+        light_fg = "#fbfbfd",
+        bright_fg = "#ffffff",
+        muted = "#8e8e93",
+
+        red = "#ff5f4a",
+        yellow = "#ffc27a",
+        orange = "#ff6a3d",
+        green = "#ff9f0a",
+        cyan = "#a6dcef",
+        blue = "#8fb8de",
+        magenta = "#ff8fa3",
+        brown = "#b8a99a",
+
+        bright_red = "#ff8373",
+        bright_yellow = "#ffd8a8",
+        bright_green = "#ffb340",
+        bright_cyan = "#cdeefa",
+        bright_blue = "#b5d0ea",
+        bright_magenta = "#ffb3c1",
+
+        accent = "#ff9f0a",
+        cursor = "#ffffff",
+        foreground = "#f5f5f7",
+        background = "#1c1c1e",
+        selection = "#3a3a3c",
+        selection_foreground = "#ffffff",
+        selection_background = "#3a3a3c",
+      },
     },
     config = function(_, opts)
-      require("ashen").setup(opts)
+      require("aether").setup(opts)
       vim.o.background = "dark"
-      vim.cmd.colorscheme("ashen")
+      vim.cmd.colorscheme("aether")
     end,
   },
 }

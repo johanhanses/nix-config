@@ -8,7 +8,7 @@ browser "open -g %u"
 show-read-feeds yes
 feed-sort-order unreadarticlecount-asc
 
-# Colors — terminal ANSI palette (Solitude, via Ghostty)
+# Colors — terminal ANSI palette (Starship, via Ghostty)
 # `reverse` inverts fg/bg using the terminal's current pair, so the focused row
 # stays high-contrast without picking a specific bg color.
 color background       default default

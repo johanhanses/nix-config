@@ -2,8 +2,8 @@
 {
   home.packages = [ pkgs.btop ];
 
-  # Solitude btop theme (read-only is fine for theme files).
-  xdg.configFile."btop/themes/solitude.theme".source = ../../shared/themes/btop/solitude.theme;
+  # Starship btop theme (read-only is fine for theme files).
+  xdg.configFile."btop/themes/starship.theme".source = ../../shared/themes/btop/starship.theme;
 
   # btop.conf must stay mutable (btop writes its own settings back, and
   # theme-sync rewrites color_theme) — install it once if absent, not as a

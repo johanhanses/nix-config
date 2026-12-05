@@ -1,21 +1,22 @@
 #!/bin/sh
 # browser-theme-install — tint Chrome's and Brave's window chrome to sit with
-# the Solitude terminal theme, and pin both to dark.
+# the Starship terminal theme, and pin both to dark.
 #
 # Chromium's GM3 colour system takes ONE seed colour and derives a full tonal
-# palette from it, so a grey seed gives neutral grey chrome. It is an
-# approximation of Solitude, not its exact hex values: an exact match would need
+# palette from it. The seed is Starship's background, the same colour Omarchy
+# hands Chromium (its chromium.theme is just the background). It is an
+# approximation of Starship, not its exact hex values: an exact match would need
 # a packaged theme extension, and a Web Store theme is a single static palette.
 #
 # Browsers rewrite Preferences on exit, so each must be fully quit or the edit
 # is silently clobbered; a running browser is skipped with a message. Run once;
 # re-run after changing the seed.
 #
-#   browser-theme-install            # both browsers, Solitude grey
-#   browser-theme-install '#798186'  # another seed
+#   browser-theme-install            # both browsers, Starship background
+#   browser-theme-install '#ff9f0a'  # another seed
 set -eu
 
-SEED="${1:-#798186}"          # Solitude accent grey
+SEED="${1:-#1c1c1e}"          # Starship background
 PROFILE="${BROWSER_PROFILE:-Default}"
 SUPPORT="$HOME/Library/Application Support"
 

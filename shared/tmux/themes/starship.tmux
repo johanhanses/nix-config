@@ -1,20 +1,21 @@
-# Solitude (Omarchy): greys on near-black, one-accent status bar.
-# Light grey is the only tone: solid session pill, current window on a grey
-# tint, other windows plain text, one neutral date/time pill. Rust is a signal
-# only: the session pill turns rust while the prefix is held, and a zoomed
-# window shows a rust marker (the variable is still called ORANGE).
+# Starship (Omarchy 4.5): one-accent status bar on the #1c1c1e ground.
+# Amber is the only tone: solid session pill, current window on a
+# lifted-ground tint, other windows plain text, one neutral date/time pill.
+# Red is a signal only: the session pill turns red while the prefix is held,
+# and a zoomed window shows a red marker (the variable is still called ORANGE,
+# since amber is already the accent).
 # Selection/copy-mode use the terminal's own selection colour.
 # Needs a full-width Nerd Font (CaskaydiaMono Nerd Font) — the "NF Mono" variant squeezes caps.
 # Glyphs are Nerd Font codepoints: derive variants with sed, never retype.
 
-%hidden BG="#101315"
-%hidden FG="#cacccc"
-%hidden SURFACE="#343d41"
-%hidden MUTED="#798186"
-%hidden ACCENT="#a8adb0"
-%hidden TINT="#25292b"
-%hidden ORANGE="#de6145"
-%hidden SEL="#343d41"
+%hidden BG="#1c1c1e"
+%hidden FG="#f5f5f7"
+%hidden SURFACE="#3a3a3c"
+%hidden MUTED="#8e8e93"
+%hidden ACCENT="#ff9f0a"
+%hidden TINT="#2c2c2e"
+%hidden ORANGE="#ff5f4a"
+%hidden SEL="#3a3a3c"
 %hidden LEAD="#{?client_prefix,${ORANGE},${ACCENT}}"
 
 set -g status on

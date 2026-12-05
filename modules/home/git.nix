@@ -59,21 +59,22 @@
       navigate = true;
       side-by-side = false;
       decorations = true;
-      # base16 follows the terminal's ANSI palette (Solitude's greys).
+      # base16 follows the terminal's ANSI palette (Starship).
       syntax-theme = "base16";
       dark = true;
-      # Solitude has no red/green: removals are its one rust red, additions a
-      # light grey. Solitude's ANSI "red" is a dim grey, so the line numbers use
-      # hex rather than ANSI names.
-      line-numbers-minus-style = ''"#de6145"'';
-      line-numbers-plus-style = ''"#9fa5a9"'';
+      # Starship's red and "green" (which is amber; the theme has no true
+      # green), by hex so they match the line tints below (canonical palette:
+      # shared/ghostty/themes/starship).
+      line-numbers-minus-style = ''"#ff5f4a"'';
+      line-numbers-plus-style = ''"#ff9f0a"'';
 
-      # The +/- line backgrounds are NOT ANSI-driven (delta's defaults are
-      # red/green): rust and grey tints over the #101315 ground (15% / 40%).
-      minus-style = ''syntax "#2f1f1c"'';
-      minus-emph-style = ''syntax "#623228"'';
-      plus-style = ''syntax "#25292b"'';
-      plus-emph-style = ''syntax "#494e50"'';
+      # The +/- line backgrounds are NOT ANSI-driven (delta's defaults are its
+      # own red/green): Starship red and amber tinted over the #1c1c1e ground
+      # (15% / 40%).
+      minus-style = ''syntax "#3e2625"'';
+      minus-emph-style = ''syntax "#773730"'';
+      plus-style = ''syntax "#3e301b"'';
+      plus-emph-style = ''syntax "#775016"'';
     };
   };
 

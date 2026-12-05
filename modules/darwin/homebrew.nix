@@ -19,6 +19,11 @@
     # nix build never keeps its grant (notifications get dropped silently).
     brews = [
       "terminal-notifier"
+      # YubiKey SSH: Apple's /usr/bin/ssh can't use FIDO2 security keys
+      # (ed25519-sk), Homebrew's can; /opt/homebrew/bin is ahead of /usr/bin
+      # on PATH, so this one wins. ykman manages the key itself.
+      "openssh"
+      "ykman"
     ];
 
     casks = [

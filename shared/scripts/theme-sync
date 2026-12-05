@@ -1,5 +1,5 @@
 #!/bin/sh
-# theme-sync — apply the Solitude theme to the tools that don't simply inherit
+# theme-sync — apply the Starship theme to the tools that don't simply inherit
 # the terminal's ANSI palette. Run by hand after changing the theme, and by
 # tmux <prefix>+r. The theme is the same in light and dark macOS appearance, so
 # nothing watches for appearance changes any more.
@@ -12,8 +12,8 @@
 #     follow the terminal palette.
 set -u
 
-BTOP_THEME="solitude"
-TMUX_THEME="solitude"
+BTOP_THEME="starship"
+TMUX_THEME="starship"
 
 # btop — rewrite the theme in the mutable conf.
 BTOP_CONF="$HOME/.config/btop/btop.conf"
@@ -26,11 +26,13 @@ if command -v tmux >/dev/null 2>&1 && tmux info >/dev/null 2>&1; then
   tmux source-file "$HOME/.config/tmux/themes/$TMUX_THEME.tmux" >/dev/null 2>&1 || true
 fi
 
-# Mattermost Desktop via REST — push Solitude as a custom theme (user + teams).
-# Greys throughout; the rust red marks only what needs attention (mentions, the
-# new-message line, errors, do-not-disturb). Mirrors shared/ghostty/themes/solitude.
+# Mattermost Desktop via REST — push Starship as a custom theme (user + teams).
+# Amber accent for buttons, mentions, the new-message line and the active
+# channel; links in Starship's blue. Starship has no green, so the online dot is
+# its cyan, away its yellow and do-not-disturb its red.
+# Mirrors shared/ghostty/themes/starship.
 MM_CFG="$HOME/Repos/github.com/johanhanses/dotfiles-private/mattermost/config"
-MM_THEME='{"sidebarBg":"#0c0e10","sidebarText":"#cacccc","sidebarUnreadText":"#d9dbdc","sidebarTextHoverBg":"#1d2225","sidebarTextActiveBorder":"#a8adb0","sidebarTextActiveColor":"#d9dbdc","sidebarHeaderBg":"#0c0e10","sidebarHeaderTextColor":"#cacccc","sidebarTeamBarBg":"#080a0b","onlineIndicator":"#3db887","awayIndicator":"#ffbc1f","dndIndicator":"#d24b4e","mentionBg":"#de6145","mentionColor":"#101315","centerChannelBg":"#101315","centerChannelColor":"#cacccc","newMessageSeparator":"#de6145","linkColor":"#a5aeb4","buttonBg":"#798186","buttonColor":"#101315","errorTextColor":"#de6145","mentionHighlightBg":"#343d41","mentionHighlightLink":"#d9dbdc","codeTheme":"monokai"}'
+MM_THEME='{"sidebarBg":"#161618","sidebarText":"#98989d","sidebarUnreadText":"#f5f5f7","sidebarTextHoverBg":"#2c2c2e","sidebarTextActiveBorder":"#ff9f0a","sidebarTextActiveColor":"#f5f5f7","sidebarHeaderBg":"#161618","sidebarHeaderTextColor":"#f5f5f7","sidebarTeamBarBg":"#0e0e10","onlineIndicator":"#a6dcef","awayIndicator":"#ffc27a","dndIndicator":"#ff5f4a","mentionBg":"#ff9f0a","mentionColor":"#1c1c1e","centerChannelBg":"#1c1c1e","centerChannelColor":"#f5f5f7","newMessageSeparator":"#ff9f0a","linkColor":"#8fb8de","buttonBg":"#ff9f0a","buttonColor":"#1c1c1e","errorTextColor":"#ff5f4a","mentionHighlightBg":"#3a3a3c","mentionHighlightLink":"#ff9f0a","codeTheme":"monokai"}'
 if [ -f "$MM_CFG" ] && command -v jq >/dev/null 2>&1; then
   # shellcheck source=/dev/null
   . "$MM_CFG"
@@ -64,4 +66,4 @@ if [ -f "$MM_CFG" ] && command -v jq >/dev/null 2>&1; then
   fi
 fi
 
-echo "theme-sync: solitude"
+echo "theme-sync: starship"

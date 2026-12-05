@@ -48,27 +48,37 @@ Constraints that aren't obvious from any single file:
 
 - **Determinate Nix owns the daemon** — keep `nix.enable = false`; do not add
   nix-darwin's own Nix management.
-- **Theming**: "Solitude" everywhere — Omarchy's greyscale theme (Nov 2026):
-  greys on near-black `#101315` with one rust red `#de6145` as the only colour,
-  and **no light variant**: the terminal looks the same in light and dark macOS
-  appearance, and nothing watches for appearance changes (the `theme-watch`
-  agent and the Terminal.app profiles are gone). The font is a separate axis:
-  **Cascadia Mono Nerd Font** (see below). Background lightness has driven every
-  past rejection, so record it: Solitude sits at L* 5.7, well below the 15.4-17.9
-  band that held before (GitHub's `#0d1117` at L* 5.0 and `#1a1b26` at L* 10.1
-  were rejected as too dark), chosen from a rendered mockup. If it
-  wears thin, lifting the ground is the first thing to try.
-  Canonical hex values live in `shared/ghostty/themes/solitude`; the tmux and
-  btop themes, the Mattermost palette in `theme-sync`, the delta styles in
-  `git.nix` and the Herdr accents in `shared/herdr/config.toml` mirror them and
-  must be kept in sync. nvim uses `ficcdaf/ashen.nvim` (the colorscheme Omarchy
-  pairs with Solitude) with its ground overridden in `colorscheme.lua`. Most CLI
-  tools inherit the terminal's ANSI palette. Solitude's ANSI red is a dim grey,
-  so anything that must read as a failure or removal is given the rust by hex
-  (delta, Herdr, btop) rather than by ANSI name. `theme-sync` is a one-shot
+- **Theming**: Starship everywhere, as Omarchy 4.5 ships it (Dec 2026):
+  `themes/starship/colors.toml` at tag `v4.5.0` of basecamp/omarchy (the theme
+  is not on Omarchy's master/dev). Apple-style neutrals (fg `#f5f5f7`, muted
+  `#8e8e93`, selection `#3a3a3c`) on `#1c1c1e`, red `#ff5f4a`, blue `#8fb8de`,
+  and amber `#ff9f0a` as the accent. **It has no true green**: its `green` slot
+  is the same amber, so ANSI green, delta additions and Herdr's green are amber
+  by design. Dark only, with **no light variant**: the terminal looks the same
+  in light and dark macOS appearance, and nothing watches for appearance
+  changes (the `theme-watch` agent and the Terminal.app profiles are gone). The
+  font is a separate axis: **Cascadia Mono Nerd Font** (see below). Background
+  lightness has driven every past rejection, so record it: `#1c1c1e` sits at
+  L* 10.3, about as dark as `#1a1b26` (L* 10.1), which was rejected as too dark,
+  and well below the 15.4-17.9 band that held before. The user chose it
+  knowingly; if it gets rejected, lightness is the first suspect. GitHub's
+  `#0d1117` (L* 5.0) was also rejected; Solitude's `#101315` (L* 5.7) and
+  Gruvbox's `#282828` (L* 16.1, the theme before this one) came before.
+  Canonical hex values live in `shared/ghostty/themes/starship` (Omarchy's
+  ghostty template rendered verbatim); the btop theme is Omarchy's btop template
+  rendered the same way, and nvim's palette is Omarchy's neovim template
+  (`omacom/aether.nvim`, branch v3) filled the same way. The tmux theme, the
+  Mattermost palette in `theme-sync`, the delta styles in `git.nix` and the
+  Herdr accents in `shared/herdr/config.toml` mirror the palette and must be
+  kept in sync. In tmux the accent is amber, so the prefix/zoom signal is red.
+  Most CLI tools inherit the terminal's ANSI palette. `theme-sync` is a one-shot
   apply (btop.conf, tmux, Mattermost push), run by hand or by tmux prefix+r;
-  `browser-theme-install` seeds Chrome and Brave with a grey and pins them dark
-  (browsers must be quit). When adding a themed tool, wire it to Solitude only.
+  `browser-theme-install` seeds Chrome and Brave with the background colour, as
+  Omarchy does, and pins them dark (browsers must be quit). When adding a themed
+  tool, wire it to Starship only. To render another Omarchy theme, fill
+  `default/themed/*.tpl` from that tag with the theme's `colors.toml`
+  (`selection_background` defaults to `selection`, `selection_foreground` to
+  `bright_foreground`).
 - **Font**: Cascadia Mono Nerd Font (family "CaskaydiaMono Nerd Font",
   `nerd-fonts.caskaydia-mono` in `system.nix`; the full-width NF cut, never
   "NF Mono", which squeezes powerline caps), Regular (Nov 2026; Omarchy's former

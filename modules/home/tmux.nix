@@ -111,11 +111,11 @@
       # toggle status bar
       bind-key b set-option status
 
-      # --- theme: Solitude status bar (one-accent pills). ---
-      source-file ~/.config/tmux/themes/solitude.tmux
+      # --- theme: Starship status bar (one-accent pills). ---
+      source-file ~/.config/tmux/themes/starship.tmux
     '';
   };
 
   # Ship the tmux status-bar theme (sourced above + by theme-sync).
-  xdg.configFile."tmux/themes/solitude.tmux".source = ../../shared/tmux/themes/solitude.tmux;
+  xdg.configFile."tmux/themes/starship.tmux".source = ../../shared/tmux/themes/starship.tmux;
 }

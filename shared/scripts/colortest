@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Print ANSI + truecolor swatches so you can see what your terminal palette
-# (via the Ghostty solitude theme) maps each ANSI slot to, side-by-side with
-# the canonical Solitude hex values (greys only; bright red is the one rust).
+# (via the Ghostty starship theme) maps each ANSI slot to, side-by-side with
+# the canonical Starship (Omarchy 4.5) hex values.
 
 printf '\n  --- ANSI 8-color (uses your Ghostty palette) ---\n'
 for i in 30 31 32 33 34 35 36 37; do
@@ -21,15 +21,15 @@ swatch() {
   printf "  \e[38;2;%d;%d;%dm█████ #%s %s\e[0m\n" "$r" "$g" "$b" "$hex" "$name"
 }
 
-printf '\n  --- Truecolor: Solitude ---\n'
-swatch cacccc fg
-swatch 565d60 'red (dim grey)'
-swatch 9fa5a9 'green (light grey)'
-swatch d9dbdc 'yellow (near white)'
-swatch 798186 'blue (accent grey)'
-swatch aeaeae magenta
-swatch 707070 cyan
-swatch 4b4e55 comment
-swatch de6145 'bright red (rust)'
+printf '\n  --- Truecolor: Starship ---\n'
+swatch f5f5f7 fg
+swatch ff5f4a red
+swatch ff9f0a 'green slot (amber accent)'
+swatch ffc27a yellow
+swatch 8fb8de blue
+swatch ff8fa3 magenta
+swatch a6dcef cyan
+swatch 8e8e93 'muted (ANSI 8)'
+swatch ff6a3d orange
 
 echo

@@ -2,8 +2,8 @@
 
 nix-darwin + home-manager configuration for this Mac (hostname **megamackan**),
 migrated from the script-based `dotfiles2026`. Curated: minimal GUI apps, full
-terminal/CLI/tmux-worktree workflow, **Solitude theme** (Omarchy's greyscale
-theme: greys on near-black, one rust red), the same in light and dark appearance.
+terminal/CLI/tmux-worktree workflow, **Starship theme** (Omarchy 4.5's: Apple-style
+neutrals with an amber accent on `#1c1c1e`), the same in light and dark appearance.
 
 ## Rebuild
 
@@ -41,17 +41,18 @@ to apply. To pull in newer package versions, run `nup` (then `git commit` the up
   tmux, fzf/bat/eza/zoxide/gh/sesh, btop, neovim, herdr.
 - **CLI tools**: `packages.nix` (ripgrep, fd, k8s, aws/azure/saml2aws, node+LSPs…).
 
-## Theming (Solitude, one theme)
+## Theming (Starship, one theme)
 
-Solitude — Omarchy's greyscale theme: greys on near-black `#101315` with one
-rust red `#de6145`, set in **Cascadia Mono Nerd Font** (Regular). There is no
-light variant; the terminal ignores macOS appearance. Defined in
-`shared/ghostty/themes/solitude` and mirrored in the tmux and btop themes, the
-Mattermost palette in `theme-sync`, the delta styles in `git.nix` and the Herdr
-accents — keep them in sync when tweaking.
+Starship as Omarchy 4.5 ships it: Apple-style neutrals on `#1c1c1e`, amber
+accent `#ff9f0a` (which is also its "green": the theme has no true green), set
+in **Cascadia Mono Nerd Font** (Regular). There is no light variant; the
+terminal ignores macOS appearance.
+Defined in `shared/ghostty/themes/starship` and mirrored in the tmux and btop
+themes, the Mattermost palette in `theme-sync`, the delta styles in `git.nix`,
+the Herdr accents and the nvim palette — keep them in sync when tweaking.
 
-Most CLI tools follow the terminal's ANSI colors. nvim uses ficcdaf/ashen.nvim
-(the colorscheme Omarchy pairs with Solitude) on the same ground. `theme-sync`
+Most CLI tools follow the terminal's ANSI colors. nvim uses omacom/aether.nvim
+with Starship's colours, the way Omarchy renders it for this theme. `theme-sync`
 applies the theme to btop, tmux and Mattermost; run it once after a fresh
 install or a theme change (tmux prefix+r also runs it).
 
@@ -86,7 +87,7 @@ Run once on a fresh machine, in order:
 4. **Theme**: `theme-sync` (sets the btop theme, sources the tmux theme and
    pushes the Mattermost palette; needs the Mattermost token in the keychain).
 5. **Browser chrome colour**: quit Chrome and Brave, then `browser-theme-install`
-   (seeds `browser.theme.user_color` with Solitude's grey and pins the browser
+   (seeds `browser.theme.user_color` with Gruvbox's background and pins the browser
    dark; Chromium derives its chrome from that one seed, so it is a close match
    rather than the exact palette).
 6. **Moom** (classic 3.x — not owned on the App Store): install from Many Tricks
@@ -106,6 +107,6 @@ Run once on a fresh machine, in order:
 
 - Determinate owns the Nix daemon → keep `nix.enable = false`.
 - Neovim keeps its lazy.nvim config (`config/nvim`, shipped via `xdg.configFile`);
-  the colorscheme is ficcdaf/ashen.nvim on Solitude's ground.
+  the colorscheme is omacom/aether.nvim with Starship's palette.
   Plugins pinned by `lazy-lock.json`.
 - Secrets are never committed (`/secrets` gitignored).

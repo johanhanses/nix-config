@@ -21,14 +21,16 @@
     };
     # brew itself: nix-homebrew pins a tag that lags the rolling cask tap, so
     # casks adopting new DSL keywords fail to parse. Pin it here instead and
-    # bump this tag when `brew bundle` reports an unreadable cask.
+    # bump this tag when `brew bundle` reports an unreadable cask, or a formula
+    # fails with `undefined method ... for BottleSpecification` (homebrew-core
+    # newer than brew: 7.0.4 vs the Nov 2026 core lacked `manifest_sha256`).
     # This tag must also track nix-homebrew's vendored bin/brew tail
     # (modules/brew.tail.sh), which it re-syncs from upstream: pinning brew 6
     # under a nix-homebrew synced to brew 7 makes `brew bundle` die with
     # `key not found: "HOMEBREW_ORIGINAL_BREW_FILE"` (brew 7 dropped that var,
     # brew 6's Library/Homebrew/startup/config.rb still requires it).
     brew-src = {
-      url = "github:Homebrew/brew/7.0.4";
+      url = "github:Homebrew/brew/7.0.19";
       flake = false;
     };
     homebrew-core = {
