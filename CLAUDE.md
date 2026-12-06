@@ -43,6 +43,12 @@ together four layers:
   `shared/herdr/config.toml` is linked out-of-store because Herdr writes to it
   itself; its UI changes show up in `git diff` (`herdr server reload-config`
   applies edits live). `herdr-seed` creates one Herdr workspace per sesh session.
+  Rex (being trialled as the Ghostty + Herdr replacement) reads
+  `shared/rex/init.lua`, also linked out-of-store (`rex config reload` applies
+  it); its appearance lives in the `com.superlogical.rex` defaults domain, not
+  in that file. `shared/scripts/rex` puts the app-bundled CLI on PATH and
+  `rex-seed [-S HOST]` creates one Rex session per sesh session, locally or on
+  a remote Rex host.
 
 Constraints that aren't obvious from any single file:
 

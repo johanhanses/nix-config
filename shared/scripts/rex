@@ -1,0 +1,6 @@
+#!/bin/sh
+# rex — run the Rex CLI that ships inside Rex.app (the app doesn't put it on
+# PATH). Inside a Rex pane REX_BIN_DIR points at the running app's copy; outside
+# one, fall back to the bundle in /Applications.
+dir="${REX_BIN_DIR:-/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS}"
+exec "$dir/rex" "$@"

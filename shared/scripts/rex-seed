@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# rex-seed — create a Rex session for every sesh config session
+# (shared/sesh/sesh.toml + the untracked ~/.config/sesh/local.toml overlay),
+# plus a "~" session at the home directory. The Rex counterpart of herdr-seed.
+#
+# Idempotent: a session whose label already exists on the target server is
+# skipped, so it is safe to re-run after adding entries to sesh. Rex persists
+# sessions itself, so this only needs running once per server or after sesh
+# changes.
+#
+# With -S HOST the sessions are created on that Rex host (a label from
+# `rex hosts`), with paths under this Mac's home rewritten to the remote home
+# (default /home/$USER; override with --home). Directories are only checked
+# for local targets; on a remote, a missing directory makes Rex fail that one
+# session and the rest carry on.
+#
+# Usage: rex-seed [-n|--dry-run] [-S HOST] [--home DIR]
+set -euo pipefail
+
+dry=0 host="" remote_home=""
+while (($#)); do
+  case "$1" in
+    -n | --dry-run) dry=1 ;;
+    -S | --server) host="$2"; shift ;;
+    --home) remote_home="$2"; shift ;;
+    -h | --help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "rex-seed: unknown argument: $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+rex_cmd=(rex)
+[[ -n $host ]] && rex_cmd+=(-S "$host")
+[[ -n $host && -z $remote_home ]] && remote_home="/home/$USER"
+
+existing=$("${rex_cmd[@]}" ls --json | jq -r '.sessions[].label')
+
+{
+  printf '%s\t%s\n' "~" "$HOME"
+  sesh list -c --json | jq -r '.[] | [.Name, .Path] | @tsv'
+} | while IFS=$'\t' read -r name path; do
+  [[ -n $host ]] && path="${path/#$HOME/$remote_home}"
+  if grep -Fxq -- "$name" <<<"$existing"; then
+    echo "skip    $name (exists)"
+  elif [[ -z $host && ! -d $path ]]; then
+    echo "skip    $name (missing dir: $path)"
+  elif ((dry)); then
+    echo "would   $name -> $path${host:+ on $host}"
+  elif "${rex_cmd[@]}" new "$name" --cwd "$path" >/dev/null; then
+    echo "created $name -> $path${host:+ on $host}"
+  else
+    echo "failed  $name -> $path${host:+ on $host}" >&2
+  fi
+done

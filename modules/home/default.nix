@@ -12,6 +12,7 @@
     ./ghostty.nix
     ./swiftbar.nix
     ./herdr.nix
+    ./rex.nix
   ];
 
   home.username = "johanhanses";
