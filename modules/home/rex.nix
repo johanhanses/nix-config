@@ -32,7 +32,7 @@ in
     "Workspace.darkThemeID" = starshipID;
     "Workspace.lightThemeID" = starshipID;
     "Workspace.interfaceStyle" = "useTheme";
-    "Workspace.terminalFontName" = "JetBrainsMono Nerd Font Mono";
+    "Workspace.terminalFontName" = "CaskaydiaMono Nerd Font"; # same face as Ghostty (full-width NF cut)
     "Workspace.terminalFontPointSize" = 15.0;
     "Workspace.terminalCopyOnSelect" = true;
     "Workspace.terminalSmoothScrolling" = true;

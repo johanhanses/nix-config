@@ -43,6 +43,7 @@
       "google-chrome"
       "firefox"
       "brave-browser"
+      "helium-browser" # trying out (helium.computer)
       "ghostty"
     ];
 
