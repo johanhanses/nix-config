@@ -83,8 +83,11 @@ Constraints that aren't obvious from any single file:
   `#7fbbb3`, so the prefix/zoom signal is red. Most CLI tools inherit the
   terminal's ANSI palette. `theme-sync` is a one-shot apply (btop.conf, tmux,
   Mattermost push), run by hand or by tmux prefix+r; `browser-theme-install`
-  seeds Chrome and Brave with the background colour, as Omarchy does, and pins
-  them dark (browsers must be quit). When adding a themed tool, wire it to
+  pins Chrome, Brave and Helium dark (browsers must be quit); their colours
+  come from the theme extension `shared/browser-theme/everforest`, loaded once
+  per browser via Load unpacked (a grey GM3 seed alone changes nothing visible:
+  Helium's greyscale mode drops it, Brave ignores it, Chrome sync overwrites
+  it). When adding a themed tool, wire it to
   Everforest only. To render another Omarchy theme, fill
   `default/themed/*.tpl` from that tag with the theme's `colors.toml`
   (`selection_background` defaults to `selection`, `selection_foreground` to

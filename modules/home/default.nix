@@ -13,6 +13,7 @@
     ./swiftbar.nix
     ./herdr.nix
     ./rex.nix
+    ./starship.nix
   ];
 
   home.username = "johanhanses";
