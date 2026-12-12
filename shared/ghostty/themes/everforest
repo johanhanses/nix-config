@@ -1,0 +1,37 @@
+# Everforest, as shipped in Omarchy 4.5 (themes/everforest/colors.toml at
+# v4.5.0 in basecamp/omarchy): warm beige text (#d3c6aa) on soft grey-green
+# #2d353b (L* 21.7), muted pastels, accent #7fbbb3. Chosen for eye strain:
+# text contrast 7.4:1 (Starship before it was 15.6:1). Dark only.
+# This file is the canonical palette; the tmux and btop themes, the Mattermost
+# palette in theme-sync, the delta styles in git.nix, the Herdr accents and
+# Rex's theme mirror it. The body below is Omarchy's ghostty template rendered
+# verbatim, with one exception: palette 8 (comments, autosuggestions) is
+# Everforest's grey1 #859289 instead of Omarchy's muted #475258, which is
+# barely visible on this background (1.6:1).
+
+# A theme file may set any config option except `theme`/`config-file`, so the
+# font weight lives here (Regular; Cascadia Mono jumps Regular -> SemiBold).
+font-style = Regular
+
+background = #2d353b
+foreground = #d3c6aa
+cursor-color = #d3c6aa
+selection-background = #3d484d
+selection-foreground = #d3c6aa
+
+palette = 0=#2d353b
+palette = 1=#e67e80
+palette = 2=#a7c080
+palette = 3=#dbbc7f
+palette = 4=#7fbbb3
+palette = 5=#d699b6
+palette = 6=#83c092
+palette = 7=#d3c6aa
+palette = 8=#859289
+palette = 9=#e67e80
+palette = 10=#a7c080
+palette = 11=#dbbc7f
+palette = 12=#7fbbb3
+palette = 13=#d699b6
+palette = 14=#83c092
+palette = 15=#d3c6aa

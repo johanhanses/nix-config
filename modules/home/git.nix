@@ -59,22 +59,21 @@
       navigate = true;
       side-by-side = false;
       decorations = true;
-      # base16 follows the terminal's ANSI palette (Starship).
+      # base16 follows the terminal's ANSI palette (Everforest).
       syntax-theme = "base16";
       dark = true;
-      # Starship's red and "green" (which is amber; the theme has no true
-      # green), by hex so they match the line tints below (canonical palette:
-      # shared/ghostty/themes/starship).
-      line-numbers-minus-style = ''"#ff5f4a"'';
-      line-numbers-plus-style = ''"#ff9f0a"'';
+      # Everforest's red and green, by hex so they match the line tints below
+      # (canonical palette: shared/ghostty/themes/everforest).
+      line-numbers-minus-style = ''"#e67e80"'';
+      line-numbers-plus-style = ''"#a7c080"'';
 
       # The +/- line backgrounds are NOT ANSI-driven (delta's defaults are its
-      # own red/green): Starship red and amber tinted over the #1c1c1e ground
+      # own red/green): Everforest red and green tinted over the #2d353b ground
       # (15% / 40%).
-      minus-style = ''syntax "#3e2625"'';
-      minus-emph-style = ''syntax "#773730"'';
-      plus-style = ''syntax "#3e301b"'';
-      plus-emph-style = ''syntax "#775016"'';
+      minus-style = ''syntax "#494045"'';
+      minus-emph-style = ''syntax "#775257"'';
+      plus-style = ''syntax "#3f4a45"'';
+      plus-emph-style = ''syntax "#5e6d57"'';
     };
   };
 

@@ -1,0 +1,107 @@
+/*
+@sable-theme
+id: everforest
+name: Everforest
+author: johanhanses
+kind: dark
+contrast: low
+tags: dark, everforest, soft, green
+*/
+
+/* Everforest (medium dark) for Sable, the Matrix client. Mirrors the terminal
+   theme: shared/ghostty/themes/everforest (Omarchy 4.5's everforest). The
+   timeline sits on the terminal's #2d353b; the outer frame is Everforest's
+   dimmer bg_dim. Import in Sable: Settings > Appearance > Custom themes >
+   Import file, then pick it for the dark slot. */
+
+body.sable-remote-theme {
+  /* Background (outer frame, rails) */
+  --sable-bg-container: #232a2e;
+  --sable-bg-container-hover: #2d353b;
+  --sable-bg-container-active: #343f44;
+  --sable-bg-container-line: #3d484d;
+  --sable-bg-on-container: #d3c6aa;
+  /* Surface (timeline, room list) */
+  --sable-surface-container: #2d353b;
+  --sable-surface-container-hover: #343f44;
+  --sable-surface-container-active: #3d484d;
+  --sable-surface-container-line: #475258;
+  --sable-surface-on-container: #d3c6aa;
+  /* Surface variant (composer, cards, inputs) */
+  --sable-surface-var-container: #343f44;
+  --sable-surface-var-container-hover: #3d484d;
+  --sable-surface-var-container-active: #475258;
+  --sable-surface-var-container-line: #4f585e;
+  --sable-surface-var-on-container: #d3c6aa;
+  /* Primary (accent) */
+  --sable-primary-main: #7fbbb3;
+  --sable-primary-main-hover: #8cc5bd;
+  --sable-primary-main-active: #93c9c1;
+  --sable-primary-main-line: #a3d2cb;
+  --sable-primary-on-main: #2d353b;
+  --sable-primary-container: #3a515d;
+  --sable-primary-container-hover: #415b68;
+  --sable-primary-container-active: #476472;
+  --sable-primary-container-line: #7fbbb3;
+  --sable-primary-on-container: #d3c6aa;
+  /* Secondary */
+  --sable-sec-main: #d3c6aa;
+  --sable-sec-main-hover: #c5b99e;
+  --sable-sec-main-active: #b8ac92;
+  --sable-sec-main-line: #9da9a0;
+  --sable-sec-on-main: #2d353b;
+  --sable-sec-container: #343f44;
+  --sable-sec-container-hover: #3d484d;
+  --sable-sec-container-active: #475258;
+  --sable-sec-container-line: #4f585e;
+  --sable-sec-on-container: #d3c6aa;
+  /* Success */
+  --sable-success-main: #a7c080;
+  --sable-success-main-hover: #b2c98d;
+  --sable-success-main-active: #b9cd97;
+  --sable-success-main-line: #c3d4a6;
+  --sable-success-on-main: #2d353b;
+  --sable-success-container: #425047;
+  --sable-success-container-hover: #4a5a4f;
+  --sable-success-container-active: #526356;
+  --sable-success-container-line: #a7c080;
+  --sable-success-on-container: #d3c6aa;
+  /* Warning */
+  --sable-warn-main: #dbbc7f;
+  --sable-warn-main-hover: #e1c58d;
+  --sable-warn-main-active: #e4ca97;
+  --sable-warn-main-line: #e8d2a6;
+  --sable-warn-on-main: #2d353b;
+  --sable-warn-container: #4d4c43;
+  --sable-warn-container-hover: #57554a;
+  --sable-warn-container-active: #605e51;
+  --sable-warn-container-line: #dbbc7f;
+  --sable-warn-on-container: #d3c6aa;
+  /* Critical */
+  --sable-crit-main: #e67e80;
+  --sable-crit-main-hover: #ea8c8e;
+  --sable-crit-main-active: #ec9496;
+  --sable-crit-main-line: #efa3a4;
+  --sable-crit-on-main: #2d353b;
+  --sable-crit-container: #514045;
+  --sable-crit-container-hover: #5c464c;
+  --sable-crit-container-active: #664d53;
+  --sable-crit-container-line: #e67e80;
+  --sable-crit-on-container: #d3c6aa;
+  /* Other */
+  --sable-focus-ring: rgba(127, 187, 179, 0.5);
+  --sable-shadow: rgba(0, 0, 0, 0.45);
+  --sable-overlay: rgba(23, 28, 31, 0.85);
+
+  --tc-link: #7fbbb3;
+
+  /* Display-name colours: Everforest's pastels */
+  --mx-uc-1: #d699b6;
+  --mx-uc-2: #e67e80;
+  --mx-uc-3: #7fbbb3;
+  --mx-uc-4: #a7c080;
+  --mx-uc-5: #83c092;
+  --mx-uc-6: #e69875;
+  --mx-uc-7: #dbbc7f;
+  --mx-uc-8: #9da9a0;
+}

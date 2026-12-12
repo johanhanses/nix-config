@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Print ANSI + truecolor swatches so you can see what your terminal palette
-# (via the Ghostty starship theme) maps each ANSI slot to, side-by-side with
-# the canonical Starship (Omarchy 4.5) hex values.
+# (via the Ghostty everforest theme) maps each ANSI slot to, side-by-side with
+# the canonical Everforest (Omarchy 4.5) hex values.
 
 printf '\n  --- ANSI 8-color (uses your Ghostty palette) ---\n'
 for i in 30 31 32 33 34 35 36 37; do
@@ -21,15 +21,15 @@ swatch() {
   printf "  \e[38;2;%d;%d;%dm█████ #%s %s\e[0m\n" "$r" "$g" "$b" "$hex" "$name"
 }
 
-printf '\n  --- Truecolor: Starship ---\n'
-swatch f5f5f7 fg
-swatch ff5f4a red
-swatch ff9f0a 'green slot (amber accent)'
-swatch ffc27a yellow
-swatch 8fb8de blue
-swatch ff8fa3 magenta
-swatch a6dcef cyan
-swatch 8e8e93 'muted (ANSI 8)'
-swatch ff6a3d orange
+printf '\n  --- Truecolor: Everforest ---\n'
+swatch d3c6aa fg
+swatch e67e80 red
+swatch a7c080 green
+swatch dbbc7f yellow
+swatch 7fbbb3 'blue (accent)'
+swatch d699b6 magenta
+swatch 83c092 cyan
+swatch 859289 'grey (ANSI 8)'
+swatch e09d7f orange
 
 echo

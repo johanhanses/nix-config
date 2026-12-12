@@ -1,5 +1,5 @@
 #!/bin/sh
-# theme-sync — apply the Starship theme to the tools that don't simply inherit
+# theme-sync — apply the Everforest theme to the tools that don't simply inherit
 # the terminal's ANSI palette. Run by hand after changing the theme, and by
 # tmux <prefix>+r. The theme is the same in light and dark macOS appearance, so
 # nothing watches for appearance changes any more.
@@ -12,8 +12,8 @@
 #     follow the terminal palette.
 set -u
 
-BTOP_THEME="starship"
-TMUX_THEME="starship"
+BTOP_THEME="everforest"
+TMUX_THEME="everforest"
 
 # btop — rewrite the theme in the mutable conf.
 BTOP_CONF="$HOME/.config/btop/btop.conf"
@@ -26,13 +26,13 @@ if command -v tmux >/dev/null 2>&1 && tmux info >/dev/null 2>&1; then
   tmux source-file "$HOME/.config/tmux/themes/$TMUX_THEME.tmux" >/dev/null 2>&1 || true
 fi
 
-# Mattermost Desktop via REST — push Starship as a custom theme (user + teams).
-# Amber accent for buttons, mentions, the new-message line and the active
-# channel; links in Starship's blue. Starship has no green, so the online dot is
-# its cyan, away its yellow and do-not-disturb its red.
-# Mirrors shared/ghostty/themes/starship.
+# Mattermost Desktop via REST — push Everforest as a custom theme (user + teams).
+# Accent (#7fbbb3) for buttons, mentions, the new-message line and the active
+# channel; links in its green; online/away/dnd in its green/yellow/red. The
+# sidebar uses Everforest's darker grounds. Mirrors
+# shared/ghostty/themes/everforest.
 MM_CFG="$HOME/Repos/github.com/johanhanses/dotfiles-private/mattermost/config"
-MM_THEME='{"sidebarBg":"#161618","sidebarText":"#98989d","sidebarUnreadText":"#f5f5f7","sidebarTextHoverBg":"#2c2c2e","sidebarTextActiveBorder":"#ff9f0a","sidebarTextActiveColor":"#f5f5f7","sidebarHeaderBg":"#161618","sidebarHeaderTextColor":"#f5f5f7","sidebarTeamBarBg":"#0e0e10","onlineIndicator":"#a6dcef","awayIndicator":"#ffc27a","dndIndicator":"#ff5f4a","mentionBg":"#ff9f0a","mentionColor":"#1c1c1e","centerChannelBg":"#1c1c1e","centerChannelColor":"#f5f5f7","newMessageSeparator":"#ff9f0a","linkColor":"#8fb8de","buttonBg":"#ff9f0a","buttonColor":"#1c1c1e","errorTextColor":"#ff5f4a","mentionHighlightBg":"#3a3a3c","mentionHighlightLink":"#ff9f0a","codeTheme":"monokai"}'
+MM_THEME='{"sidebarBg":"#21272c","sidebarText":"#9da9a0","sidebarUnreadText":"#d3c6aa","sidebarTextHoverBg":"#343f44","sidebarTextActiveBorder":"#7fbbb3","sidebarTextActiveColor":"#d3c6aa","sidebarHeaderBg":"#21272c","sidebarHeaderTextColor":"#d3c6aa","sidebarTeamBarBg":"#181d20","onlineIndicator":"#a7c080","awayIndicator":"#dbbc7f","dndIndicator":"#e67e80","mentionBg":"#7fbbb3","mentionColor":"#2d353b","centerChannelBg":"#2d353b","centerChannelColor":"#d3c6aa","newMessageSeparator":"#7fbbb3","linkColor":"#a7c080","buttonBg":"#7fbbb3","buttonColor":"#2d353b","errorTextColor":"#e67e80","mentionHighlightBg":"#3d484d","mentionHighlightLink":"#7fbbb3","codeTheme":"monokai"}'
 if [ -f "$MM_CFG" ] && command -v jq >/dev/null 2>&1; then
   # shellcheck source=/dev/null
   . "$MM_CFG"
@@ -66,4 +66,4 @@ if [ -f "$MM_CFG" ] && command -v jq >/dev/null 2>&1; then
   fi
 fi
 
-echo "theme-sync: starship"
+echo "theme-sync: everforest"

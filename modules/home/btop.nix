@@ -2,8 +2,8 @@
 {
   home.packages = [ pkgs.btop ];
 
-  # Starship btop theme (read-only is fine for theme files).
-  xdg.configFile."btop/themes/starship.theme".source = ../../shared/themes/btop/starship.theme;
+  # Everforest btop theme (read-only is fine for theme files).
+  xdg.configFile."btop/themes/everforest.theme".source = ../../shared/themes/btop/everforest.theme;
 
   # btop.conf must stay mutable (btop writes its own settings back, and
   # theme-sync rewrites color_theme) — install it once if absent, not as a

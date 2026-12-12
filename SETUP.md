@@ -2,8 +2,8 @@
 
 nix-darwin + home-manager configuration for this Mac (hostname **megamackan**),
 migrated from the script-based `dotfiles2026`. Curated: minimal GUI apps, full
-terminal/CLI/tmux-worktree workflow, **Starship theme** (Omarchy 4.5's: Apple-style
-neutrals with an amber accent on `#1c1c1e`), the same in light and dark appearance.
+terminal/CLI/tmux-worktree workflow, **Everforest theme** (Omarchy 4.5's: warm beige
+on soft grey-green `#2d353b`, low-glare for tired eyes), the same in light and dark appearance.
 
 ## Rebuild
 
@@ -41,20 +41,25 @@ to apply. To pull in newer package versions, run `nup` (then `git commit` the up
   tmux, fzf/bat/eza/zoxide/gh/sesh, btop, neovim, herdr.
 - **CLI tools**: `packages.nix` (ripgrep, fd, k8s, aws/azure/saml2aws, node+LSPs…).
 
-## Theming (Starship, one theme)
+## Theming (Everforest, one theme)
 
-Starship as Omarchy 4.5 ships it: Apple-style neutrals on `#1c1c1e`, amber
-accent `#ff9f0a` (which is also its "green": the theme has no true green), set
-in **Cascadia Mono Nerd Font** (Regular). There is no light variant; the
-terminal ignores macOS appearance.
-Defined in `shared/ghostty/themes/starship` and mirrored in the tmux and btop
+Everforest as Omarchy 4.5 ships it: warm beige text `#d3c6aa` on soft
+grey-green `#2d353b`, muted pastels, accent `#7fbbb3`; moderate contrast
+(7.4:1) for eye strain. Set in **Cascadia Mono Nerd Font** (Regular). There is
+no light variant; the terminal ignores macOS appearance.
+Defined in `shared/ghostty/themes/everforest` and mirrored in the tmux and btop
 themes, the Mattermost palette in `theme-sync`, the delta styles in `git.nix`,
-the Herdr accents and the nvim palette — keep them in sync when tweaking.
+the Herdr accents, Rex's theme and Sable's theme — keep them in sync when
+tweaking.
 
-Most CLI tools follow the terminal's ANSI colors. nvim uses omacom/aether.nvim
-with Starship's colours, the way Omarchy renders it for this theme. `theme-sync`
-applies the theme to btop, tmux and Mattermost; run it once after a fresh
-install or a theme change (tmux prefix+r also runs it).
+Most CLI tools follow the terminal's ANSI colors. nvim uses
+neanias/everforest-nvim, as Omarchy does for this theme. `theme-sync` applies
+the theme to btop, tmux and Mattermost; run it once after a fresh install or a
+theme change (tmux prefix+r also runs it). Two apps need a one-time import:
+Rex (Settings > Themes, import `~/.config/ghostty/themes/everforest`; the
+result is pinned in `shared/rex/custom-themes.json`) and Sable (Settings >
+Appearance > Custom themes > Import file, `shared/sable/everforest.sable.css`,
+dark slot).
 
 ## Manual steps (not declarative)
 
@@ -107,6 +112,6 @@ Run once on a fresh machine, in order:
 
 - Determinate owns the Nix daemon → keep `nix.enable = false`.
 - Neovim keeps its lazy.nvim config (`config/nvim`, shipped via `xdg.configFile`);
-  the colorscheme is omacom/aether.nvim with Starship's palette.
+  the colorscheme is neanias/everforest-nvim (Everforest).
   Plugins pinned by `lazy-lock.json`.
 - Secrets are never committed (`/secrets` gitignored).

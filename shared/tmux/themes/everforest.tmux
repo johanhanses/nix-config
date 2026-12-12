@@ -1,21 +1,20 @@
-# Starship (Omarchy 4.5): one-accent status bar on the #1c1c1e ground.
-# Amber is the only tone: solid session pill, current window on a
-# lifted-ground tint, other windows plain text, one neutral date/time pill.
+# Everforest (Omarchy 4.5): one-accent status bar on the #2d353b ground.
+# The accent (#7fbbb3) is the only tone: solid session pill, current window
+# on a lifted-ground tint, other windows plain text, one neutral date/time pill.
 # Red is a signal only: the session pill turns red while the prefix is held,
-# and a zoomed window shows a red marker (the variable is still called ORANGE,
-# since amber is already the accent).
+# and a zoomed window shows a red marker (the variable is still called ORANGE).
 # Selection/copy-mode use the terminal's own selection colour.
 # Needs a full-width Nerd Font (CaskaydiaMono Nerd Font) — the "NF Mono" variant squeezes caps.
 # Glyphs are Nerd Font codepoints: derive variants with sed, never retype.
 
-%hidden BG="#1c1c1e"
-%hidden FG="#f5f5f7"
-%hidden SURFACE="#3a3a3c"
-%hidden MUTED="#8e8e93"
-%hidden ACCENT="#ff9f0a"
-%hidden TINT="#2c2c2e"
-%hidden ORANGE="#ff5f4a"
-%hidden SEL="#3a3a3c"
+%hidden BG="#2d353b"
+%hidden FG="#d3c6aa"
+%hidden SURFACE="#3d484d"
+%hidden MUTED="#9da9a0"
+%hidden ACCENT="#7fbbb3"
+%hidden TINT="#343f44"
+%hidden ORANGE="#e67e80"
+%hidden SEL="#3d484d"
 %hidden LEAD="#{?client_prefix,${ORANGE},${ACCENT}}"
 
 set -g status on

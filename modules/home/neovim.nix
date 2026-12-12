@@ -12,7 +12,7 @@
 
   # Ship the existing lazy.nvim config as-is; lazy.nvim manages plugins at
   # runtime (pinned by the committed lazy-lock.json). Colorscheme is
-  # omacom/aether.nvim with Starship's colours, as Omarchy renders it
+  # neanias/everforest-nvim, as Omarchy ships it for Everforest
   # (config/nvim/lua/plugins/colorscheme.lua).
   xdg.configFile."nvim".source = ../../config/nvim;
 }

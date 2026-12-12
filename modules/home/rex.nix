@@ -1,12 +1,12 @@
 { config, lib, ... }:
 let
-  # The Starship theme as Rex stores it: imported in Rex's Settings from
-  # shared/ghostty/themes/starship, then read back out of the defaults domain.
+  # The Everforest theme as Rex stores it: imported in Rex's Settings from
+  # shared/ghostty/themes/everforest, then read back out of the defaults domain.
   # Rex generates the 256-colour extension (paletteBase) itself on import, so
   # re-import from the Ghostty file after a palette change and re-export,
   # rather than hand-editing this JSON.
   customThemes = ../../shared/rex/custom-themes.json;
-  starshipID = "custom-CCA63530-6BF0-408F-BDBC-0C0E9C3A83E8";
+  themeID = "custom-95A2250A-C0FA-4790-8BC9-1EA009BE4872";
 in
 {
   # Rex (superlogical.com/rex) — terminal + multiplexer, trialled as a
@@ -27,10 +27,10 @@ in
   # Rex.app appearance, pinned (keys are undocumented; read them back with
   # `defaults read com.superlogical.rex` after changing a setting in the UI).
   # Dark only, like the rest of the theming: the light slot gets the same
-  # Starship theme so macOS light appearance changes nothing.
+  # Everforest theme so macOS light appearance changes nothing.
   targets.darwin.defaults."com.superlogical.rex" = {
-    "Workspace.darkThemeID" = starshipID;
-    "Workspace.lightThemeID" = starshipID;
+    "Workspace.darkThemeID" = themeID;
+    "Workspace.lightThemeID" = themeID;
     "Workspace.interfaceStyle" = "useTheme";
     "Workspace.terminalFontName" = "CaskaydiaMono Nerd Font"; # same face as Ghostty (full-width NF cut)
     "Workspace.terminalFontPointSize" = 15.0;

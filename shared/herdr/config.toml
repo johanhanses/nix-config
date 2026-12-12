@@ -1,24 +1,24 @@
 onboarding = false
 
 [theme]
-# Starship: "terminal" inherits Ghostty's ANSI palette (themes/starship). The
+# Everforest: "terminal" inherits Ghostty's ANSI palette (themes/everforest). The
 # theme is the same in light and dark appearance, so both blocks below match.
 name = "terminal"
 auto_switch = false
 dark_name = "terminal"
 light_name = "terminal"
 
-# Starship's accent, red and "green" by hex. Starship has no true green: its
-# green slot is the amber accent. Mirrors shared/ghostty/themes/starship.
+# Everforest's accent, red and green by hex. Mirrors
+# shared/ghostty/themes/everforest.
 [theme.custom.dark]
-accent = "#ff9f0a"
-red = "#ff5f4a"
-green = "#ff9f0a"
+accent = "#7fbbb3"
+red = "#e67e80"
+green = "#a7c080"
 
 [theme.custom.light]
-accent = "#ff9f0a"
-red = "#ff5f4a"
-green = "#ff9f0a"
+accent = "#7fbbb3"
+red = "#e67e80"
+green = "#a7c080"
 
 [keys]
 # same prefix as tmux (modules/home/tmux.nix)

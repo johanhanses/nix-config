@@ -111,11 +111,11 @@
       # toggle status bar
       bind-key b set-option status
 
-      # --- theme: Starship status bar (one-accent pills). ---
-      source-file ~/.config/tmux/themes/starship.tmux
+      # --- theme: Everforest status bar (one-accent pills). ---
+      source-file ~/.config/tmux/themes/everforest.tmux
     '';
   };
 
   # Ship the tmux status-bar theme (sourced above + by theme-sync).
-  xdg.configFile."tmux/themes/starship.tmux".source = ../../shared/tmux/themes/starship.tmux;
+  xdg.configFile."tmux/themes/everforest.tmux".source = ../../shared/tmux/themes/everforest.tmux;
 }
