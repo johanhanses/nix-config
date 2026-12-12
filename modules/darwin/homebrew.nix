@@ -37,6 +37,7 @@
       "wispr-flow"
       "mattermost"
       "element" # Matrix client
+      "sable" # Matrix client (trial, Dec 2026)
       "microsoft-teams"
       "docker-desktop"
       "obsidian"

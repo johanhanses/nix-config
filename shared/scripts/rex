@@ -1,6 +1,14 @@
 #!/bin/sh
 # rex — run the Rex CLI that ships inside Rex.app (the app doesn't put it on
 # PATH). Inside a Rex pane REX_BIN_DIR points at the running app's copy; outside
-# one, fall back to the bundle in /Applications.
-dir="${REX_BIN_DIR:-/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS}"
-exec "$dir/rex" "$@"
+# one, fall back to the bundle in /Applications (Rex.app since 1.0; the beta was
+# "Rex Beta.app").
+if [ -z "$REX_BIN_DIR" ]; then
+  for app in "/Applications/Rex.app" "/Applications/Rex Beta.app"; do
+    if [ -x "$app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]; then
+      REX_BIN_DIR="$app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+      break
+    fi
+  done
+fi
+exec "${REX_BIN_DIR:?rex: Rex.app not found in /Applications}/rex" "$@"
