@@ -1,19 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Everforest",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Everforest (medium dark) to match the terminal (nix-config shared/ghostty/themes/everforest).",
   "theme": {
     "colors": {
       "frame": [
+        30,
         35,
-        42,
-        46
+        38
       ],
       "frame_inactive": [
+        30,
         35,
-        42,
-        46
+        38
       ],
       "frame_incognito": [
         24,
@@ -26,19 +26,19 @@
         32
       ],
       "background_tab": [
+        30,
         35,
-        42,
-        46
+        38
       ],
       "background_tab_inactive": [
+        30,
         35,
-        42,
-        46
+        38
       ],
       "toolbar": [
-        45,
-        53,
-        59
+        52,
+        63,
+        68
       ],
       "toolbar_text": [
         211,
@@ -71,9 +71,9 @@
         170
       ],
       "omnibox_background": [
-        52,
-        63,
-        68
+        45,
+        53,
+        59
       ],
       "omnibox_text": [
         211,
@@ -101,9 +101,9 @@
         68
       ],
       "button_background": [
-        52,
-        63,
-        68
+        61,
+        72,
+        77
       ]
     },
     "properties": {
