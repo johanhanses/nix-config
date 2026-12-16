@@ -38,7 +38,10 @@
       "mattermost"
       "element" # Matrix client
       "sable" # Matrix client (trial, Dec 2026)
-      "microsoft-teams"
+      {
+        name = "microsoft-teams";
+        greedy = true; # cask is marked auto_updates, so brew skips it; its own updater is not installed
+      }
       "docker-desktop"
       "obsidian"
       "google-chrome"
