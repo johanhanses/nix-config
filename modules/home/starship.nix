@@ -3,7 +3,7 @@
   # Starship prompt (the prompt tool; unrelated to the old Omarchy colour theme
   # of the same name). Info-rich layout, Dec 2026: path, branch with
   # ahead/behind/staged counts, language versions only where a project uses
-  # them, the Kubernetes context, how long a slow command took, and the time on
+  # them, how long a slow command took, and the time on
   # the right. Colours are ANSI names, so they follow the terminal palette
   # (shared/ghostty/themes/everforest). Glyphs need the Nerd Font.
   programs.starship = {
@@ -11,7 +11,7 @@
     enableZshIntegration = true;
     settings = {
       add_newline = false;
-      format = "$directory$git_branch$git_status$nodejs$python$kubernetes$cmd_duration$line_break$character";
+      format = "$directory$git_branch$git_status$nodejs$python$cmd_duration$line_break$character";
       right_format = "$time";
 
       directory = {
@@ -52,13 +52,6 @@
         symbol = " ";
         style = "yellow";
         format = "[$symbol$pyenv_prefix($version)( \\($virtualenv\\))]($style) ";
-      };
-
-      kubernetes = {
-        disabled = false;
-        symbol = "⎈ ";
-        style = "cyan";
-        format = "[$symbol$context( \\($namespace\\))]($style) ";
       };
 
       cmd_duration = {
